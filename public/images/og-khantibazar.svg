@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3730A3"/><stop offset="1" stop-color="#1E1B4B"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<circle cx="1010" cy="120" r="230" fill="#F59E0B" opacity="0.22"/><circle cx="120" cy="560" r="180" fill="#F59E0B" opacity="0.14"/>
+<rect x="80" y="92" width="118" height="118" rx="28" fill="#F59E0B"/>
+<text x="139" y="180" font-family="Georgia,serif" font-size="72" font-weight="bold" fill="#1E1B4B" text-anchor="middle">খাঁ</text>
+<text x="84" y="300" font-family="Arial,sans-serif" font-size="76" font-weight="bold" fill="#FFFFFF">Khantibazar</text>
+<text x="84" y="362" font-family="Arial,sans-serif" font-size="34" fill="#FBBF24">Pure · Organic · Quality-Checked Groceries</text>
+<text x="84" y="420" font-family="Arial,sans-serif" font-size="27" fill="#C7C9F5">Honey · Cold-Pressed Oils · Ghee · Spices · Dates — Cash on Delivery across Bangladesh</text>
+<rect x="84" y="470" width="330" height="58" rx="29" fill="#F59E0B"/>
+<text x="249" y="509" font-family="Arial,sans-serif" font-size="26" font-weight="bold" fill="#1E1B4B" text-anchor="middle">Shop Now · এখনই কিনুন</text>
+</svg>

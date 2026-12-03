@@ -16,7 +16,7 @@
     <button class="btn btn-primary" type="submit">Filter</button>
   </form>
   <div class="chip-row">@foreach($categories as $c)<a class="chip {{ $activeCategory && $activeCategory->id===$c->id ? 'active' : '' }}" href="{{ route('category', $c) }}">{{ $c->name_bn }}</a>@endforeach</div>
-  @if($products->count())<div class="grid">@foreach($products as $p)<x-product-card :product="$p"/>@endforeach</div>
+  @if($products->count())<div class="grid">@foreach($products as $p)<x-product-card :product="$p" :wishlistIds="$wishlistIds"/>@endforeach</div>
   <div class="pagination">{{ $products->links() }}</div>
   @else<p class="empty">কোনো পণ্য পাওয়া যায়নি। Try a different search or filter.</p>@endif
 </section>

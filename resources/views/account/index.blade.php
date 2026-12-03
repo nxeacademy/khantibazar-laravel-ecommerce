@@ -15,7 +15,7 @@
   <div><h3>সাম্প্রতিক অর্ডার</h3>
     @forelse($orders as $o)<p class="order-row"><a href="{{ route('track.order', $o->order_number) }}">{{ $o->order_number }}</a> — {{ $o->statusLabel() }} — ৳{{ number_format($o->total) }} <small>{{ $o->created_at->format('d M Y') }}</small></p>
     @empty<p>এখনো কোনো অর্ডার নেই। <a href="{{ route('shop') }}">Shop now</a></p>@endforelse
-    <a class="btn btn-ghost" href="{{ route('account.orders') }}">সব অর্ডার দেখুন</a>
+    <a class="btn btn-ghost" href="{{ route('account.orders') }}">সব অর্ডার দেখুন</a> <a class="btn btn-ghost" href="{{ route('account.wishlist') }}">❤️ Wishlist</a>
   </div>
 </div></section>
 @endsection

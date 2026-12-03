@@ -1,6 +1,6 @@
 <?php
 namespace Database\Seeders;
-use App\Models\{Category, Product, User};
+use App\Models\{Category, Coupon, Product, User};
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -36,10 +36,13 @@ class DatabaseSeeder extends Seeder {
             ['Lachcha Semai','লাচ্ছা সেমাই','snacks',750,850,'Offer',0,1600,[['500g',750]]],
             ['Mixed Nuts & Honey Bar','মিক্সড নাট বার','snacks',450,null,'New Arrival',0,380,[['6 pcs',450]]],
         ];
+        $stockMap = ['Ajwa Dates'=>8,'Organic Apple Cider Vinegar'=>6,'Premium Medjool Dates'=>14,'Mixed Nuts & Honey Bar'=>0,'Lachcha Semai'=>11];
+        Coupon::updateOrCreate(['code'=>'WELCOME10'], ['type'=>'percent','value'=>10,'min_subtotal'=>500,'max_discount'=>500,'is_active'=>true]);
+        Coupon::updateOrCreate(['code'=>'KHANTI150'], ['type'=>'flat','value'=>150,'min_subtotal'=>1500,'is_active'=>true]);
         foreach ($products as [$name,$bn,$cat,$price,$compare,$badge,$feat,$sold,$variants]) {
             $p = Product::updateOrCreate(['slug'=>Str::slug($name)], [
                 'category_id'=>$catIds[$cat],'name'=>$name,'name_bn'=>$bn,'price'=>$price,'compare_price'=>$compare,
-                'badge'=>$badge ?: null,'is_featured'=>(bool)$feat,'sold_count'=>$sold,'stock'=>120,'rating'=>4.8,
+                'badge'=>$badge ?: null,'is_featured'=>(bool)$feat,'sold_count'=>$sold,'stock'=>$stockMap[$name] ?? 120,'rating'=>4.8,
                 'image'=>'/images/products/'.Str::slug($name).'.svg',
                 'description'=>'Farm-sourced, quality-checked and hygienically packed by Khantibazar. ১০০% খাঁটি ও ভেজালমুক্ত — every batch is checked before dispatch, with easy replacement if anything arrives damaged.',
             ]);

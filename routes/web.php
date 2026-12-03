@@ -1,6 +1,6 @@
 <?php
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\{HomeController, ShopController, CartController, CheckoutController, TrackController, AuthController, AccountController};
+use App\Http\Controllers\{HomeController, ShopController, CartController, CheckoutController, TrackController, AuthController, AccountController, WishlistController};
 use App\Http\Controllers\Admin\{AuthController as AdminAuth, DashboardController as AdminDash};
 
 Route::get('/', [HomeController::class,'index'])->name('home');
@@ -14,6 +14,9 @@ Route::post('/cart/update', [CartController::class,'update'])->name('cart.update
 Route::post('/cart/remove/{key}', [CartController::class,'remove'])->name('cart.remove');
 Route::get('/checkout', [CheckoutController::class,'index'])->name('checkout');
 Route::post('/checkout', [CheckoutController::class,'place'])->name('checkout.place');
+Route::post('/checkout/coupon', [CheckoutController::class,'applyCoupon'])->name('checkout.coupon');
+Route::post('/checkout/coupon/remove', [CheckoutController::class,'removeCoupon'])->name('checkout.coupon.remove');
+Route::post('/wishlist/{product}', [WishlistController::class,'toggle'])->name('wishlist.toggle')->middleware('auth');
 Route::get('/order-success/{orderNumber}', [CheckoutController::class,'success'])->name('checkout.success');
 Route::get('/track', [TrackController::class,'form'])->name('track');
 Route::get('/track/order/{orderNumber}', [TrackController::class,'show'])->name('track.order');
@@ -31,6 +34,7 @@ Route::post('/logout', [AuthController::class,'logout'])->name('logout')->middle
 Route::middleware('auth')->prefix('account')->name('account.')->group(function () {
     Route::get('/', [AccountController::class,'index'])->name('index');
     Route::get('/orders', [AccountController::class,'orders'])->name('orders');
+    Route::get('/wishlist', [AccountController::class,'wishlist'])->name('wishlist');
     Route::post('/orders/{order}/reorder', [AccountController::class,'reorder'])->name('reorder');
     Route::post('/profile', [AccountController::class,'updateProfile'])->name('profile');
 });

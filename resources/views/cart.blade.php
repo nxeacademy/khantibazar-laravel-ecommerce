@@ -12,6 +12,11 @@
 <td>৳{{ number_format($i['unit_price']*$i['quantity']) }}</td>
 <td><button class="link-btn danger" type="submit" formaction="{{ route('cart.remove', urlencode($key)) }}" formmethod="POST">Remove</button></td></tr>
 @endforeach</tbody></table>
+@php $remaining = 2000 - $subtotal; $pct = min(100, intdiv($subtotal * 100, 2000)); @endphp
+<div class="ship-progress">
+  @if($remaining > 0)<p>🚚 আর <strong>৳{{ number_format($remaining) }}</strong> কিনলেই <strong>FREE delivery</strong> পাবেন!</p>@else<p>🎉 অভিনন্দন! আপনি <strong>FREE delivery</strong> পেয়েছেন।</p>@endif
+  <div class="ship-bar"><span style="width:{{ $pct }}%"></span></div>
+</div>
 <p class="subtotal">Subtotal: <strong>৳{{ number_format($subtotal) }}</strong> <small>(delivery fee at checkout)</small></p>
 <div class="row-actions"><button class="btn btn-ghost" type="submit">Update Cart</button><a class="btn btn-accent" href="{{ route('checkout') }}">Checkout · অর্ডার করুন</a></div>
 </form>

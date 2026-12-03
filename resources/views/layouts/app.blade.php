@@ -12,7 +12,7 @@
 <meta property="og:title" content="@yield('title', 'খাঁটিবাজার — Khantibazar')">
 <meta property="og:description" content="@yield('meta_description', 'Pure & organic groceries delivered to your door across Bangladesh.')">
 <meta property="og:url" content="{{ url()->current() }}">
-<meta property="og:image" content="@yield('og_image', asset('images/placeholder.svg'))">
+<meta property="og:image" content="@yield('og_image', asset('images/og-khantibazar.svg'))">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -34,14 +34,14 @@
     <nav class="header-actions">
       <a href="{{ route('offers') }}">অফার</a>
       <a href="{{ route('cart.index') }}">কার্ট @if(session('cart'))<span class="count">{{ collect(session('cart'))->sum('quantity') }}</span>@endif</a>
-      @auth <a href="{{ route('account.index') }}">আমার অ্যাকাউন্ট</a>
+      @auth <a href="{{ route('account.wishlist') }}">❤️ Wishlist</a> <a href="{{ route('account.index') }}">আমার অ্যাকাউন্ট</a>
       <form method="POST" action="{{ route('logout') }}" class="inline">@csrf<button class="link-btn" type="submit">Logout</button></form>
       @else <a href="{{ route('login') }}">লগইন</a> @endauth
     </nav>
   </div>
   <nav class="catnav container" aria-label="Categories">
     <a href="{{ route('shop') }}">সব পণ্য</a>
-    @foreach(\App\Models\Category::where('is_active', true)->orderBy('sort_order')->get() as $c)<a href="{{ route('category', $c) }}">{{ $c->name_bn }}</a>@endforeach
+    @foreach($navCategories ?? [] as $c)<a href="{{ route('category', $c) }}">{{ $c->name_bn }}</a>@endforeach
   </nav>
 </header>
 @if(session('success'))<div class="flash container">{{ session('success') }}</div>@endif
@@ -62,5 +62,30 @@
   <a href="{{ route('track') }}">📦<span>Track</span></a>
   <a href="{{ route('account.index') }}">👤<span>Account</span></a>
 </nav>
+<div class="qv-modal" id="qv-modal" hidden role="dialog" aria-modal="true" aria-label="Quick view">
+  <div class="qv-backdrop" data-qv-close></div>
+  <div class="qv-box">
+    <button class="qv-close" data-qv-close aria-label="Close">✕</button>
+    <img id="qv-img" src="" alt="" width="400" height="400">
+    <h3 id="qv-name"></h3><p class="rating" id="qv-rating"></p><p class="price" id="qv-price"></p>
+    <p class="qv-stock" id="qv-stock"></p>
+    <a class="btn btn-primary btn-block" id="qv-link" href="#">সম্পূর্ণ বিবরণ দেখুন · View Product</a>
+  </div>
+</div>
+<script>
+document.querySelectorAll('[data-qv]').forEach(function(b){ b.addEventListener('click', function(){
+  var m = document.getElementById('qv-modal');
+  document.getElementById('qv-img').src = b.dataset.img;
+  document.getElementById('qv-name').textContent = b.dataset.name;
+  document.getElementById('qv-price').textContent = b.dataset.price;
+  document.getElementById('qv-rating').textContent = b.dataset.rating;
+  document.getElementById('qv-stock').textContent = Number(b.dataset.stock) > 0 ? (Number(b.dataset.stock) <= 15 ? 'Hurry — only ' + b.dataset.stock + ' left in stock' : 'In stock') : 'Out of stock';
+  document.getElementById('qv-link').href = b.dataset.url;
+  m.hidden = false;
+});});
+document.querySelectorAll('[data-qv-close]').forEach(function(el){ el.addEventListener('click', function(){ document.getElementById('qv-modal').hidden = true; }); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') document.getElementById('qv-modal').hidden = true; });
+</script>
+@stack('scripts')
 </body>
 </html>
